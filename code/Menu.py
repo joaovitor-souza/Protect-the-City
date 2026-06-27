@@ -5,12 +5,14 @@ import pygame.image
 from pygame import Surface, Rect
 from pygame.font import Font
 
-from code.Const import WIN_WIDTH, C_ORANGE, MENU_OPTION, C_WHITE, C_YELLOW
+# IMPORTANTE: Adicionei WIN_HEIGHT aqui. Verifique se ele existe no seu Const.py!
+from code.Const import WIN_WIDTH, WIN_HEIGHT, C_ORANGE, MENU_OPTION, C_WHITE, C_YELLOW
 
 
 class Menu:
     def __init__(self, window):
         self.window = window
+        # Você pode manter MenuBg.png, mas certifique-se de que a imagem de fundo agora seja a da cidade!
         self.surf = pygame.image.load('./asset/MenuBg.png').convert_alpha()
         self.rect = self.surf.get_rect(left=0, top=0)
 
@@ -21,14 +23,21 @@ class Menu:
         while True:
             # DRAW IMAGES
             self.window.blit(source=self.surf, dest=self.rect)
-            self.menu_text(50, "Mountain", C_ORANGE, ((WIN_WIDTH / 2), 70))
-            self.menu_text(50, "Shooter", C_ORANGE, ((WIN_WIDTH / 2), 120))
+
+            self.menu_text(50, "Protect", C_ORANGE, ((WIN_WIDTH / 2), 40))
+            self.menu_text(50, "the City", C_ORANGE, ((WIN_WIDTH / 2), 80))
 
             for i in range(len(MENU_OPTION)):
                 if i == menu_option:
-                    self.menu_text(20, MENU_OPTION[i], C_YELLOW, ((WIN_WIDTH / 2), 200 + 25 * i))
+                    self.menu_text(20, MENU_OPTION[i], C_YELLOW, ((WIN_WIDTH / 2), 140 + 25 * i))
                 else:
-                    self.menu_text(20, MENU_OPTION[i], C_WHITE, ((WIN_WIDTH / 2), 200 + 25 * i))
+                    self.menu_text(20, MENU_OPTION[i], C_WHITE, ((WIN_WIDTH / 2), 140 + 25 * i))
+
+            self.menu_text(15, "CONTROLS:", C_ORANGE, ((WIN_WIDTH / 2), 265))
+            self.menu_text(12, "P1: Arrow Keys (Move) e Space (Shot) | P2: W,A,S,D (Move) e L-Ctrl (Shot)", C_WHITE,
+                           ((WIN_WIDTH / 2), 285))
+            self.menu_text(12, "Enter - Confirm to menu", C_WHITE, ((WIN_WIDTH / 2), 305))
+
             pygame.display.flip()
 
             # Check for all events
